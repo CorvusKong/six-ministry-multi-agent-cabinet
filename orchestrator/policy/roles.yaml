@@ -1,0 +1,27 @@
+ceo:
+  can: [approve_task, view_summary, assign_task]
+  cannot: []
+
+libu:
+  can: [bot_performance_read, bot_report_generate]
+  cannot: [payment_execute, pii_export]
+
+hubu:
+  can: [revenue_read, finance_report_generate, budget_suggestion]
+  cannot: [payment_execute, bank_transfer, raw_bank_data_export]
+
+libu_pr:
+  can: [knowledge_graph_build, learning_plan_suggest]
+  cannot: [pii_read_raw, payment_execute]
+
+bingbu:
+  can: [health_data_read, workout_plan_suggest, reminder_send]
+  cannot: [medical_diagnosis, pii_export]
+
+xingbu:
+  can: [policy_check, log_audit, permission_review]
+  cannot: [business_data_modify, payment_execute]
+
+gongbu:
+  can: [news_crawl_public, idea_capture, draft_write]
+  cannot: [private_inbox_read, payment_execute, pii_export]

@@ -1,0 +1,22 @@
+default: deny
+
+cross_bot_calls:
+  allow:
+    - from: gongbu
+      to: libu_pr
+      actions: [share_news_digest, share_ideas]
+    - from: hubu
+      to: ceo
+      actions: [submit_monthly_summary]
+    - from: xingbu
+      to: ceo
+      actions: [risk_alert, permission_report]
+
+sensitive_actions:
+  - payment_execute
+  - bank_transfer
+  - pii_export
+  - contract_raw_download
+
+rule:
+  sensitive_actions_require: ceo_approval_panel_only

@@ -1,0 +1,99 @@
+services:
+  openclaw-real:
+    image: ${OPENCLAW_REAL_IMAGE:-ghcr.io/example/openclaw:latest}
+    container_name: cabinet-openclaw-real
+    restart: unless-stopped
+    env_file:
+      - ./orchestrator/.env
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    profiles:
+      - openclaw-real
+
+  openclaw-mock:
+    build:
+      context: ./orchestrator
+    container_name: cabinet-openclaw-mock
+    restart: unless-stopped
+    command: ["uvicorn", "app.mock_openclaw:app", "--host", "0.0.0.0", "--port", "8080"]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    profiles:
+      - openclaw-mock
+
+  orchestrator:
+    build:
+      context: ./orchestrator
+    container_name: cabinet-orchestrator
+    restart: unless-stopped
+    env_file:
+      - ./orchestrator/.env
+    volumes:
+      - ./orchestrator/policy:/app/policy:ro
+      - ./logs/orchestrator:/var/log/orchestrator
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+      - postgres
+
+  discord-worker:
+    build:
+      context: ./orchestrator
+    container_name: cabinet-discord-worker
+    restart: on-failure
+    env_file:
+      - ./orchestrator/.env
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./orchestrator/policy:/app/policy:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    command: ["python", "-m", "app.adapters.discord_worker"]
+    depends_on:
+      - orchestrator
+    profiles:
+      - discord
+
+  redis:
+    image: redis:7-alpine
+    container_name: cabinet-redis
+    restart: unless-stopped
+    volumes:
+      - ./data/redis:/data
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: cabinet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cabinet
+      POSTGRES_PASSWORD: cabinet_change_me
+      POSTGRES_DB: cabinet
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"

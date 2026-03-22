@@ -1,0 +1,8 @@
+# Your personal Telegram numeric user ID.
+allowed_user_ids:
+  - 8753825943
+
+# Allowed destination chat IDs (private chat/group/channel).
+# Private chat ID is usually the same as your user ID.
+allowed_chat_ids:
+  - 8753825943

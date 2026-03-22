@@ -1,0 +1,17 @@
+# Agent 服务基础配置
+APP_ENV=production
+LOG_LEVEL=info
+
+# Discord
+DISCORD_BOT_TOKEN=请替换
+DISCORD_APPLICATION_ID=请替换
+DISCORD_PUBLIC_KEY=请替换
+
+# 模型/推理端（可本地可云）
+MODEL_BASE_URL=http://your-model-endpoint
+MODEL_API_KEY=请替换
+
+# 安全
+ALLOW_CHANNEL_IDS=1234567890,2345678901
+ALLOW_GUILD_IDS=3456789012
+REQUIRE_APPROVAL_FOR_ACTIONS=send_email,export_data,write_crm

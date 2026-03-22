@@ -30,6 +30,8 @@ temp.txt
 
 # Runtime backups/log exports
 data/backups/
+data/postgres/
+data/redis/
 
 # Local logs
 logs/*.log

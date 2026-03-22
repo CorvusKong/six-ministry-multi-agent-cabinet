@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  openclaw:
+    image: ghcr.io/example/openclaw:latest   # 替换成你的真实镜像
+    container_name: openclaw
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - internal
+    expose:
+      - "8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  redis:
+    image: redis:7-alpine
+    container_name: openclaw-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./data/redis:/data
+    networks:
+      - internal
+    expose:
+      - "6379"
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: openclaw-nginx
+    restart: unless-stopped
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./logs/nginx:/var/log/nginx
+    ports:
+      - "80:80"
+      # 生产建议加 443 并配证书
+    networks:
+      - internal
+      - edge
+    depends_on:
+      - openclaw
+
+networks:
+  internal:
+    internal: true
+  edge:
+    driver: bridge

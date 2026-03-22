@@ -1,0 +1,36 @@
+# Discord guild where your cabinet channels exist
+guild_id: 1482372946134700227
+
+# Channel for CEO high-level dispatch (/assign ...)
+ceo_channel_id: 1482374368087638117
+
+# Department channel -> target mapping used by worker.
+# Keys are Discord channel IDs as strings.
+channel_department_map:
+  "1482375618740879370": gongbu
+  "1482375654132547684": hubu
+  "1482375733799288923": libu
+  "1482375782440374273": libu_pr
+  "1482375812736094401": bingbu
+  "1482375847426920479": xingbu
+
+# Users must have one of these role names to issue commands.
+allowed_role_names:
+  - CEO
+  - Bot-Orchestrator
+
+# Optional: per-department role restrictions (role names).
+# If a target has no entry here, only allowed_role_names are required.
+department_role_names:
+  gongbu:
+    - Bot-Research
+  hubu:
+    - Bot-Finance
+  libu:
+    - Bot-HR
+  libu_pr:
+    - Bot-PR
+  bingbu:
+    - Bot-Ops
+  xingbu:
+    - Bot-Auditor
