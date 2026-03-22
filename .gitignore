@@ -1,0 +1,31 @@
+# Secrets and local env files
+orchestrator/.env
+orchestrator/.env.*
+!orchestrator/.env.example
+*.env
+*.env.*
+!.env.example
+
+# Private keys and certs
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Secret dumps / local temporary notes
+*token*
+*secret*
+temp.txt
+*.bak
+*.backup
+
+# Runtime backups/log exports
+data/backups/
+
+# Local logs
+logs/*.log
+
+# OS/editor local files
+.DS_Store
+Thumbs.db
