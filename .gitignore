@@ -1,10 +1,11 @@
 # Secrets and local env files
 orchestrator/.env
 orchestrator/.env.*
-!orchestrator/.env.example
 *.env
 *.env.*
+!orchestrator/.env.example
 !.env.example
+
 
 # Private keys and certs
 *.pem
@@ -14,8 +15,15 @@ orchestrator/.env.*
 *.crt
 
 # Secret dumps / local temporary notes
-*token*
-*secret*
+# Keep token/secret dumps out without hiding normal source files.
+*.token
+*.tokens
+*.secret
+*.secrets
+*_token.txt
+*_token.log
+*_secret.txt
+*_secret.log
 temp.txt
 *.bak
 *.backup
